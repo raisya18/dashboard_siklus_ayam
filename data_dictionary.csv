@@ -1,0 +1,28 @@
+dataset,kolom,deskripsi,tipe,catatan
+penjualan_bersih,no_so,Nomor sales order,teks,Unik per transaksi
+penjualan_bersih,tanggal,Tanggal transaksi,tanggal,
+penjualan_bersih,ekor,Jumlah ayam terjual (ekor),angka,Jika kosong diisi kg / rata-rata kg per ekor (flag ekor_diimputasi)
+penjualan_bersih,kg,Berat terjual (kg),angka,Jika kosong diisi nominal / harga per kg (flag kg_diimputasi)
+penjualan_bersih,harga_per_kg,Harga jual tercatat (Rp/kg),angka,Dari kolom 'Harga / Kg'
+penjualan_bersih,nominal,Nilai penjualan (Rp),angka,
+penjualan_bersih,diskon,Diskon (Rp),angka,
+penjualan_bersih,harga_implisit,nominal / kg,angka,Dipakai untuk cek kewajaran harga
+penjualan_bersih,flag_harga_tidak_wajar,1 jika harga_implisit di luar rentang wajar,0/1,"Data tetap disimpan, tidak dibuang"
+penjualan_bersih,flag_kg_per_ekor_tidak_wajar,1 jika kg/ekor di luar rentang wajar,0/1,
+pembelian_bersih,no_po,Nomor purchase order,teks,
+pembelian_bersih,tanggal,Tanggal pembelian,tanggal,
+pembelian_bersih,jenis_supplier,POULTRY (pusat) atau LOKAL,kategori,"Supplier tidak dibawa, hanya jenisnya"
+pembelian_bersih,kg,Berat dibeli (kg),angka,Tidak ada kolom ekor di sumber
+pembelian_bersih,harga_per_kg,Harga beli tercatat (Rp/kg),angka,
+pembelian_bersih,nominal,Nilai pembelian / modal (Rp),angka,Jika kosong diisi kg x median harga sejenis (flag nominal_diimputasi)
+pembelian_bersih,flag_harga_tidak_wajar,1 jika harga_implisit di luar rentang wajar,0/1,Kemungkinan salah ketik di sumber
+stok_bersih,stok_awal_kg / stok_akhir_kg,Stok awal / akhir hari (kg),angka,
+stok_bersih,lokal_kg / poultry_kg,Ayam masuk hari itu per jenis (kg),angka,
+stok_bersih,jual_kg,Ayam terjual hari itu (kg),angka,Cocok dengan total kg penjualan
+stok_bersih,susut_kg,Penyesuaian susut (kg),angka,"Diisi 0 jika kosong. Ini penyesuaian opname, BUKAN susut harian"
+stok_bersih,mati_kg,Ayam mati/dipotong (kg),angka,Diisi 0 jika kosong
+stok_bersih,flag_stok_negatif,1 jika stok awal/akhir < 0,0/1,Kemungkinan penjualan dicatat sebelum pembelian masuk (perlu konfirmasi PIC)
+dataset_harian_bersih,"kg_terjual, pendapatan, harga_jual_rata",Agregat penjualan harian,angka,harga_jual_rata = pendapatan / kg_terjual
+dataset_harian_bersih,"kg_beli, modal_beli, harga_beli_rata",Agregat pembelian harian,angka,harga_beli_rata = modal_beli / kg_beli
+dataset_harian_bersih,"stok_*, susut_kg, mati_kg",Dari sheet stok,angka,
+dataset_harian_bersih,"hari_minggu, is_weekend, minggu_ke",Fitur kalender,kategori/angka,
